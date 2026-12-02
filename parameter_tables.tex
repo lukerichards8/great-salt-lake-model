@@ -1,0 +1,89 @@
+% Preamble requirement: \usepackage{booktabs}
+% Insert these four tables inside your document environment.
+% Models 1--3 follow model_progression.md: t in days, A in micrograms
+% Chl-a/L, S in shrimp/L, and B in birds.
+% Model 4 follows model4/phase4_model.ipynb: t in years, V in km^3,
+% M in Gt (billion metric tonnes), and A is total micrograms Chl-a.
+% Only newly introduced parameters are listed; V and N=M/V are variables.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \caption{Model 1: base ecosystem parameters.}
+  \label{tab:model1-parameters}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Parameter & Meaning & Units \\
+    \midrule
+    $\beta_A$  & Algae growth rate & $\mathrm{day}^{-1}$ \\
+    $C_A$      & Shrimp clearance coefficient & $\mathrm{L}/(\mathrm{shrimp}\cdot\mathrm{day})$ \\
+    $C_S$      & Bird feeding coefficient & $(\mathrm{bird}\cdot\mathrm{day})^{-1}$ \\
+    $\gamma_S$ & Shrimp gain per algae consumed & $\mathrm{shrimp}/(\mu\mathrm{g\ Chl\mbox{-}a})$ \\
+    $\gamma_B$ & Bird gain per shrimp density lost & $\mathrm{bird}\cdot\mathrm{L}/\mathrm{shrimp}$ \\
+    $\delta_B$ & Bird mortality rate & $\mathrm{day}^{-1}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \caption{Model 2: resource limitation and shrimp mortality.}
+  \label{tab:model2-parameters}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Parameter & Meaning & Units \\
+    \midrule
+    $K$        & Algae carrying capacity & $\mu\mathrm{g\ Chl\mbox{-}a}/\mathrm{L}$ \\
+    $\delta_S$ & Shrimp mortality rate & $\mathrm{day}^{-1}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \caption{Model 3: saturating feeding.}
+  \label{tab:model3-parameters}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Parameter & Meaning & Units \\
+    \midrule
+    $h_A$ & Inverse maximum shrimp ingestion & $\mathrm{day}\cdot\mathrm{shrimp}/(\mu\mathrm{g\ Chl\mbox{-}a})$ \\
+    $h_S$ & Inverse maximum bird density removal & $\mathrm{day}\cdot\mathrm{bird}\cdot\mathrm{L}/\mathrm{shrimp}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \caption{Model 4: lake volume and salinity effects.}
+  \label{tab:model4-parameters}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Parameter & Meaning & Units \\
+    \midrule
+    $R$ & River inflow & $\mathrm{km}^3/\mathrm{yr}$ \\
+    $P$ & Precipitation inflow & $\mathrm{km}^3/\mathrm{yr}$ \\
+    $A_w$ & Effective evaporation coefficient & $\mathrm{yr}^{-1}$ \\
+    $n$ & Salinity suppression coefficient & $\mathrm{km}^3/\mathrm{Gt}$ \\
+    $M$ & Fixed total salt mass & $\mathrm{Gt}$ \\
+    $N_{\mathrm{opt}}$ & Optimal salinity & $\mathrm{Gt}/\mathrm{km}^3$ \\
+    $\sigma$ & Salinity tolerance width & $\mathrm{Gt}/\mathrm{km}^3$ \\
+    $k_0$ & Algae carrying capacity per volume & $\mu\mathrm{g\ Chl\mbox{-}a}/\mathrm{km}^3$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% Model 4 unit notes:
+% 1 Gt = one billion metric tonnes. Salinity N=M/V uses Gt/km^3 here.
+% A_w combines evaporation depth rate and the area/volume factor, since
+% A_w V (1-nN) must have units of volume/time.
+% k_0 replaces K through K(V)=k_0 V. V is a state variable, not a parameter.
+% Inherited biological coefficients must also use Model 4's years and total
+% populations; do not copy their numerical values from Models 1--3 unchanged.
